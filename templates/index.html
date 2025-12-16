@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛠️ Coder Buddy - AI Code Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🛠️ Coder Buddy</h1>
+            <p class="subtitle">AI-Powered Code Generator with Multi-Agent Architecture</p>
+        </header>
+
+        <main>
+            <section class="prompt-section">
+                <label for="prompt">Describe your project:</label>
+                <textarea id="prompt"
+                    placeholder="Example: Create a todo list application using HTML, CSS, and JavaScript with local storage support..."></textarea>
+                <button id="generate-btn" onclick="generateProject()">
+                    <span class="btn-text">🚀 Generate Project</span>
+                    <span class="spinner hidden"></span>
+                </button>
+            </section>
+
+            <section id="status-section" class="hidden">
+                <div class="status-card">
+                    <div class="status-header">
+                        <span class="status-icon">⏳</span>
+                        <span id="status-text">Processing...</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress" class="progress"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="result-section" class="hidden">
+                <div class="result-card">
+                    <h2>✅ Project Generated Successfully!</h2>
+                    <div class="project-info">
+                        <h3 id="project-name"></h3>
+                        <p id="project-description"></p>
+                        <div class="tech-stack">
+                            <strong>Tech Stack:</strong> <span id="project-techstack"></span>
+                        </div>
+                    </div>
+
+                    <div class="features-section">
+                        <h4>Features</h4>
+                        <ul id="features-list"></ul>
+                    </div>
+
+                    <div class="files-section">
+                        <h4>Generated Files</h4>
+                        <div id="files-list" class="files-grid"></div>
+                    </div>
+
+                    <div class="actions">
+                        <button onclick="downloadProject()" class="secondary-btn">📥 Download ZIP</button>
+                        <button onclick="resetForm()" class="primary-btn">🔄 New Project</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="error-section" class="hidden">
+                <div class="error-card">
+                    <h2>❌ Error</h2>
+                    <p id="error-message"></p>
+                    <button onclick="resetForm()">Try Again</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by <strong>LangGraph</strong> & <strong>Hugging Face</strong> | Qwen2.5-Coder-32B-Instruct</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

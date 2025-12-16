@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "projectID": {
+        "type": "string"
+      },
+      "projectName": {
+        "type": "string"
+      },
+      "startDate": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "endDate": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "status": {
+        "type": "string",
+        "enum": ["Active", "Inactive", "Completed"]
+      },
+      "tasks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "taskID": {
+              "type": "string"
+            },
+            "taskName": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "dueDate": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "assignee": {
+              "type": "string"
+            },
+            "completionStatus": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "taskID",
+            "taskName",
+            "dueDate",
+            "assignee"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "projectID",
+      "projectName",
+      "startDate",
+      "endDate",
+      "status",
+      "tasks"
+    ],
+    "additionalProperties": false
+  }
+}
+
+[
+  {
+    "projectID": "p12345",
+    "projectName": "Website Redesign",
+    "startDate": "2023-10-01T00:00:00Z",
+    "endDate": "2023-10-31T23:59:59Z",
+    "status": "Active",
+    "tasks": [
+      {
+        "taskID": "t1",
+        "taskName": "Research User Needs",
+        "description": "Conduct market research and gather user feedback.",
+        "dueDate": "2023-10-05T17:00:00Z",
+        "assignee": "JohnDoe",
+        "completionStatus": false
+      },
+      {
+        "taskID": "t2",
+        "taskName": "Design Wireframes",
+        "description": "Create initial wireframes for the website.",
+        "dueDate": "2023-10-10T18:00:00Z",
+        "assignee": "JaneSmith",
+        "completionStatus": true
+      },
+      {
+        "taskID": "t3",
+        "taskName": "Develop Frontend",
+        "description": "Build the frontend using HTML, CSS, and JavaScript.",
+        "dueDate": "2023-10-20T16:00:00Z",
+        "assignee": "AliceJohnson",
+        "completionStatus": false
+      }
+    ]
+  }
+]

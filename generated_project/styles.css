@@ -1,0 +1,252 @@
+/* General Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.container {
+    width: 80%;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+/* Header Styles */
+header {
+    background: #5c67f2;
+    color: #fff;
+    padding-top: 30px;
+    min-height: 70px;
+    border-bottom: #e8491d 3px solid;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+header a {
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 16px;
+    padding: 0 10px;
+}
+
+header li {
+    float: left;
+    display: inline;
+    padding: 0 20px 0 20px;
+}
+
+header #branding {
+    float: left;
+}
+
+header #branding h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+header header logo {
+    width: 50px;
+    margin-right: 10px;
+}
+
+header nav {
+    float: right;
+    font-size: 18px;
+}
+
+/* Main Content Styles */
+main {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+main h2 {
+    color: #5c67f2;
+    border-bottom: 2px solid #5c67f2;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+main p {
+    line-height: 1.6em;
+    margin-bottom: 20px;
+}
+
+/* Section Styles */
+section {
+    margin-top: 20px;
+}
+
+section h3 {
+    color: #87CEEB;
+    margin-bottom: 10px;
+}
+
+/* Button Styles */
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    border-radius: 5px;
+    background-color: #5c67f2;
+    color: #fff;
+    padding: 10px 20px;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    background-color: #4a53db;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Input Styles */
+input[type="text"], input[type="email"], input[type="password"], textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 2px solid none;
+    border-radius: 5px;
+    box-sizing: border-box;
+    outline: none;
+    border: 1px solid #ccc;
+    transition: border 0.3s;
+}
+
+input[type="text"]:hover, input[type="email"]:hover, input[type="password"]:hover, textarea:hover {
+    border-color: #5c67f2;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Task Item Styles */
+.task-item {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-category {
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin-right: 10px;
+}
+
+.category-work {
+    background-color: #FFD700;
+}
+
+.category-personal {
+    background-color: #87CEEB;
+}
+
+.category-shopping {
+    background-color: #32CD32;
+}
+
+.category-health {
+    background-color: #FF6347;
+}
+
+.category-default {
+    background-color: #E0E0E0;
+}
+
+.task-priority {
+    background-color: #ccc;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin-left: 10px;
+}
+
+.priority-high {
+    background-color: #FF4500;
+}
+
+.priority-medium {
+    background-color: #FFD700;
+}
+
+.priority-low {
+    background-color: #32CD32;
+}
+
+.completion-marker {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #5c67f2;
+    border-radius: 50%;
+    position: relative;
+    margin-right: 10px;
+}
+
+.completion-marker.completed {
+    background-color: #4A90E2;
+    border-color: #4A90E2;
+}
+
+.completion-marker.completed::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 9px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #fff;
+}
+
+/* Table Styles */
+table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    text-align: left;
+    padding: 15px 20px;
+}
+
+table th {
+    background-color: #5c67f2;
+    color: white;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+table tbody tr:hover {
+    background-color: #ddd;
+}
+
+/* Additional Styling */
+.task-item.completed .task-category,
+.section ul.list-group-item.completed .list-group-item-action {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.section ul.list-group-item completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}

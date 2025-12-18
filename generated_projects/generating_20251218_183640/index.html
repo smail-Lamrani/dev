@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="auth.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <nav aria-label="Main Navigation" class="header__nav">
+            <ul class="header__nav-list">
+                <li class="header__nav-item"><a href="#tasks" class="header__nav-link">Tasks</a></li>
+                <li class="header__nav-item"><a href="#register" class="header__nav-link">Register</a></li>
+                <li class="header__nav-item"><a href="#login" class="header__nav-link">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section id="tasks" class="tasks">
+            <h1 class="tasks__title">My Tasks</h1>
+            <div class="tasks__controls">
+                <button aria-label="Add New Task" class="tasks__add-button">+</button>
+                <input type="text" aria-label="Filter Tasks" class="tasks__filter-input" placeholder="Filter tasks...">
+            </div>
+            <ul class="tasks__list"></ul>
+        </section>
+
+        <section id="auth" class="auth" hidden>
+            <form aria-labelledby="register-title" class="auth__form auth__form--register">
+                <h2 id="register-title" class="auth__title">Register</h2>
+                <label for="register-username" class="auth__label">Username</label>
+                <input type="text" id="register-username" name="username" class="auth__input" required>
+                <label for="register-password" class="auth__label">Password</label>
+                <input type="password" id="register-password" name="password" class="auth__input" required>
+                <button type="submit" class="auth__button">Register</button>
+            </form>
+
+            <form aria-labelledby="login-title" class="auth__form auth__form--login">
+                <h2 id="login-title" class="auth__title">Login</h2>
+                <label for="login-username" class="auth__label">Username</label>
+                <input type="text" id="login-username" name="username" class="auth__input" required>
+                <label for="login-password" class="auth__label">Password</label>
+                <input type="password" id="login-password" name="password" class="auth__input" required>
+                <button type="submit" class="auth__button">Login</button>
+            </form>
+        </section>
+
+        <section id="new-task" class="new-task" hidden>
+            <form id="task-form" aria-labelledby="task-form-title" class="new-task__form">
+                <h2 id="task-form-title" class="new-task__title">Add Task</h2>
+                <label for="task-name" class="new-task__label">Task Name</label>
+                <input type="text" id="task-name" name="name" class="new-task__input" required>
+                <label for="task-description" class="new-task__label">Description</label>
+                <textarea id="task-description" name="description" class="new-task__textarea" required></textarea>
+                <button type="submit" class="new-task__button">Add Task</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="footer__text">&copy; 2023 Task Manager. All rights reserved.</p>
+    </footer>
+</body>
+</html>

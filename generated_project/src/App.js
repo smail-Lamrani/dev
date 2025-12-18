@@ -1,99 +1,84 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React from 'react';
+import { BrowserRouter as Router, Route, Switch, Redirect } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import store from './store';
 import AuthService from './services/AuthService';
 import TaskList from './components/TaskList';
 import TaskForm from './components/TaskForm';
+import LoginRegisterForm from './components/LoginRegisterForm';
 import { Container, Row, Col, Alert } from 'react-bootstrap';
-
-export const AuthContext = createContext();
-export const TaskContext = createContext();
+import { AuthContext } from './context/AuthContext';
 
 const App = () => {
-  const [authStatus, setAuthStatus] = useState({
-    isAuthenticated: false,
-    user: null,
-    error: null,
-  });
-
-  const [tasks, setTasks] = useState([]);
-
-  useEffect(() => {
-    const checkAuthentication = async () => {
-      try {
-        const user = await AuthService.checkLogin();
-        if (user) {
-          setAuthStatus({ isAuthenticated: true, user, error: null });
-        }
-      } catch (error) {
-        setAuthStatus({ isAuthenticated: false, user: null, error });
-      }
-    };
-
-    checkAuthentication();
-  }, []);
-
-  const login = async (credentials) => {
+  const checkAuthentication = async () => {
     try {
-      const user = await AuthService.login(credentials);
-      setAuthStatus({ isAuthenticated: true, user, error: null });
+      const user = await AuthService.checkLogin();
+      return { isAuthenticated: !!user, user };
     } catch (error) {
-      setAuthStatus({ isAuthenticated: false, user: null, error });
+      return { isAuthenticated: false, user: null };
     }
   };
 
-  const register = async (userData) => {
-    try {
-      await AuthService.register(userData);
-      // Optionally, auto-login after registration or show a success message
-    } catch (error) {
-      setAuthStatus({ isAuthenticated: false, user: null, error });
+  const [authStatus, setAuthStatus] = React.useState(checkAuthentication);
+
+  const authenticate = async (method, credentialsOrData) => {
+    let response;
+    if (method === 'login') {
+      response = await AuthService.login(credentialsOrData);
+    } else if (method === 'register') {
+      response = await AuthService.register(credentialsOrData);
     }
+    setAuthStatus({ isAuthenticated: true, user: response.user, error: null });
   };
 
-  const logout = async () => {
+  const unauthenticate = async () => {
     try {
       await AuthService.logout();
       setAuthStatus({ isAuthenticated: false, user: null, error: null });
-      setTasks([]);
     } catch (error) {
       setAuthStatus({ isAuthenticated: false, user: null, error });
     }
   };
 
-  const addTask = (task) => {
-    setTasks([...tasks, task]);
-  };
-
-  const deleteTask = (taskId) => {
-    setTasks(tasks.filter(task => task.id !== taskId));
-  };
-
   return (
-    <AuthContext.Provider value={{ authStatus, login, register, logout }}>
-      <TaskContext.Provider value={{ tasks, addTask, deleteTask }}>
-        <Container fluid className="App">
-          {authStatus.isAuthenticated ? (
-            <Row className="mt-3">
-              <Col xs={12} md={8}>
-                <TaskList />
-              </Col>
-              <Col xs={12} md={4}>
-                <TaskForm />
-              </Col>
-            </Row>
-          ) : (
-            <Row>
-              <Col>
-                {authStatus.error && (
-                  <Alert variant="danger">{authStatus.error.message}</Alert>
-                )}
-                <h1 className="text-center mt-5">Please log in or register to manage tasks</h1>
-                {/* Authentication forms or components can be placed here */}
-              </Col>
-            </Row>
-          )}
-        </Container>
-      </TaskContext.Provider>
-    </AuthContext.Provider>
+    <Provider store={store}>
+      <AuthContext.Provider value={{ authStatus, authenticate, unauthenticate }}>
+        <Router>
+          <Container fluid className="App">
+            {authStatus.isAuthenticated ? (
+              <>
+                <Switch>
+                  <Route path="/" exact>
+                    <Redirect to="/tasks" />
+                  </Route>
+                  <Route path="/tasks">
+                    <Row className="mt-3">
+                      <Col xs={12} md={8}>
+                        <TaskList />
+                      </Col>
+                      <Col xs={12} md={4}>
+                        <TaskForm />
+                      </Col>
+                    </Row>
+                  </Route>
+                  {/* Add more routes here */}
+                </Switch>
+              </>
+            ) : (
+              <Row>
+                <Col>
+                  {authStatus.error && (
+                    <Alert variant="danger">{authStatus.error.message}</Alert>
+                  )}
+                  <h1 className="text-center mt-5">Please log in or register to manage tasks</h1>
+                  <LoginRegisterForm onSuccess={authenticate} />
+                </Col>
+              </Row>
+            )}
+          </Container>
+        </Router>
+      </AuthContext.Provider>
+    </Provider>
   );
 };
 

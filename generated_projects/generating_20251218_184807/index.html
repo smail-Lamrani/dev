@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo Application</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="scripts.js"></script>
+</head>
+<body class="todo-app">
+    <header class="todo-app__header">
+        <nav class="todo-app__navigation">
+            <button class="todo-app__menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            <ul class="todo-app__nav-list" id="main-nav">
+                <li class="todo-app__nav-item"><a href="#home" class="todo-app__nav-link">Home</a></li>
+                <li class="todo-app__nav-item"><a href="#tasks" class="todo-app__nav-link">Tasks</a></li>
+                <li class="todo-app__nav-item"><a href="#about" class="todo-app__nav-link">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="todo-app__main" id="tasks">
+        <section class="todo-app__task-list">
+            <h2 class="todo-app__task-list-title">Task List</h2>
+            <ul class="todo-app__list" id="task-list"></ul>
+        </section>
+
+        <section class="todo-app__task-form">
+            <h2 class="todo-app__task-form-title">Add New Task</h2>
+            <form id="task-form" class="todo-app__form">
+                <input type="text" id="task-input" class="todo-app__input" placeholder="Enter task description" aria-required="true" required>
+                <button type="submit" class="todo-app__button todo-app__button--primary">Add Task</button>
+            </form>
+        </section>
+    </main>
+
+    <aside class="todo-app__modal" id="modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+        <div class="todo-app__modal-content">
+            <h2 id="modal-title" class="todo-app__modal-title">Edit Task</h2>
+            <form id="edit-form" class="todo-app__form">
+                <input type="text" id="edit-task-input" class="todo-app__input" placeholder="Update task description" aria-required="true" required>
+                <button type="submit" class="todo-app__button todo-app__button--primary">Save Changes</button>
+                <button type="button" class="todo-app__button todo-app__button--secondary" id="modal-close">Cancel</button>
+            </form>
+        </div>
+    </aside>
+
+    <footer class="todo-app__footer">
+        <p class="todo-app__footer-text">Created by [Your Name] for the [Project Name]</p>
+    </footer>
+</body>
+</html>

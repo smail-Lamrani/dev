@@ -5,14 +5,32 @@ import traceback
 import zipfile
 import io
 import os
+import re
 from pathlib import Path
+from datetime import datetime
 
 from agent.graph import agent
+from agent.tools import set_project_root, get_project_root, GENERATED_PROJECTS_BASE
 
 app = Flask(__name__, static_folder='static', template_folder='templates')
 
-# Path to generated projects
-GENERATED_PROJECT_PATH = Path(__file__).parent / "generated_project"
+
+def create_project_folder(project_name: str) -> Path:
+    """Create a unique folder for the project based on name and timestamp."""
+    # Slugify the project name
+    slug = re.sub(r'[^\w\s-]', '', project_name.lower())
+    slug = re.sub(r'[\s_-]+', '-', slug).strip('-')
+    if not slug:
+        slug = "project"
+    
+    # Add timestamp for uniqueness
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    folder_name = f"{slug}_{timestamp}"
+    
+    project_path = GENERATED_PROJECTS_BASE / folder_name
+    project_path.mkdir(parents=True, exist_ok=True)
+    
+    return project_path
 
 
 @app.route('/')
@@ -31,6 +49,10 @@ def generate_project():
         if not user_prompt:
             return jsonify({'error': 'No prompt provided'}), 400
         
+        # Create a temporary folder name - will be renamed after we get the project name
+        temp_folder = create_project_folder("generating")
+        set_project_root(temp_folder)
+        
         # Run the agent
         result = agent.invoke(
             {"user_prompt": user_prompt},
@@ -43,6 +65,9 @@ def generate_project():
             task_plan = coder_state.task_plan
             plan = task_plan.plan
             
+            # Get the final project folder path
+            project_folder = get_project_root()
+            
             response = {
                 'success': True,
                 'project': {
@@ -52,6 +77,7 @@ def generate_project():
                     'features': plan.features,
                     'files': [{'path': f.path, 'purpose': f.purpose} for f in plan.files]
                 },
+                'project_folder': project_folder.name,
                 'steps_completed': coder_state.current_step_idx,
                 'status': result.get('status', 'DONE')
             }
@@ -75,26 +101,35 @@ def generate_project():
 def download_project():
     """Download the generated project as a ZIP file."""
     try:
-        if not GENERATED_PROJECT_PATH.exists():
+        folder_name = request.args.get('folder')
+        
+        if folder_name:
+            project_path = GENERATED_PROJECTS_BASE / folder_name
+        else:
+            project_path = get_project_root()
+        
+        if not project_path.exists():
             return jsonify({'error': 'No generated project found'}), 404
         
         # Create a ZIP file in memory
         memory_file = io.BytesIO()
         
         with zipfile.ZipFile(memory_file, 'w', zipfile.ZIP_DEFLATED) as zf:
-            for root, dirs, files in os.walk(GENERATED_PROJECT_PATH):
+            for root, dirs, files in os.walk(project_path):
                 for file in files:
                     file_path = Path(root) / file
-                    arcname = file_path.relative_to(GENERATED_PROJECT_PATH)
+                    arcname = file_path.relative_to(project_path)
                     zf.write(file_path, arcname)
         
         memory_file.seek(0)
+        
+        download_name = f"{project_path.name}.zip"
         
         return send_file(
             memory_file,
             mimetype='application/zip',
             as_attachment=True,
-            download_name='generated_project.zip'
+            download_name=download_name
         )
         
     except Exception as e:
@@ -105,18 +140,35 @@ def download_project():
         }), 500
 
 
+@app.route('/api/projects', methods=['GET'])
+def list_projects():
+    """List all generated projects."""
+    projects = []
+    if GENERATED_PROJECTS_BASE.exists():
+        for folder in GENERATED_PROJECTS_BASE.iterdir():
+            if folder.is_dir():
+                file_count = sum(1 for _ in folder.rglob('*') if _.is_file())
+                projects.append({
+                    'name': folder.name,
+                    'file_count': file_count
+                })
+    return jsonify({'projects': sorted(projects, key=lambda x: x['name'], reverse=True)})
+
+
 @app.route('/api/project-status', methods=['GET'])
 def project_status():
     """Check if a generated project exists."""
-    exists = GENERATED_PROJECT_PATH.exists() and any(GENERATED_PROJECT_PATH.iterdir())
+    project_path = get_project_root()
+    exists = project_path.exists() and any(project_path.iterdir())
     
     file_count = 0
     if exists:
-        file_count = sum(1 for _ in GENERATED_PROJECT_PATH.rglob('*') if _.is_file())
+        file_count = sum(1 for _ in project_path.rglob('*') if _.is_file())
     
     return jsonify({
         'exists': exists,
-        'file_count': file_count
+        'file_count': file_count,
+        'project_folder': project_path.name if exists else None
     })
 
 

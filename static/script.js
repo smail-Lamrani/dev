@@ -1,5 +1,8 @@
 // Coder Buddy Web Interface - JavaScript
 
+// Store the current project folder name for download
+let currentProjectFolder = null;
+
 async function generateProject() {
     const promptInput = document.getElementById('prompt');
     const prompt = promptInput.value.trim();
@@ -77,6 +80,9 @@ function showResult(data) {
         clearInterval(window.statusInterval);
     }
 
+    // Store the project folder for download
+    currentProjectFolder = data.project_folder;
+
     // Complete progress bar
     document.getElementById('progress').style.width = '100%';
 
@@ -152,7 +158,11 @@ function resetForm() {
 
 function downloadProject() {
     // Trigger download of the generated project ZIP
-    window.location.href = '/api/download';
+    if (currentProjectFolder) {
+        window.location.href = `/api/download?folder=${encodeURIComponent(currentProjectFolder)}`;
+    } else {
+        window.location.href = '/api/download';
+    }
 }
 
 // Allow Enter key to submit (with Ctrl/Cmd)
